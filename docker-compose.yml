@@ -1,0 +1,32 @@
+version: '3.8'
+services:
+  # 1. The "Zomato" Engine (Fast Inventory Checks)
+  redis:
+    image: redis:alpine
+    container_name: flashflow_redis
+    ports:
+      - "6379:6379"
+
+  # 2. The "Visa" Queue (Reliable Message Passing)
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: flashflow_queue
+    ports:
+      - "5672:5672"   # For our Node.js code
+      - "15672:15672" # For the Dashboard (UI)
+
+  # 3. The "Visa" Ledger (The Permanent Database)
+  postgres:
+    image: postgres:15-alpine
+    container_name: flashflow_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: flashflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
