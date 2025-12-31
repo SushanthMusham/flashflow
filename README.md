@@ -106,8 +106,11 @@ npx autocannon -c 100 -d 5 -m POST http://localhost:3000/buy
 
 📸 Screenshots
 1. Load Test Results (17k req/sec)
-   (will add screenshots soon)
+   <img width="671" height="313" alt="Screenshot 2025-12-31 at 10 08 15 AM" src="https://github.com/user-attachments/assets/9c23bce5-7b5c-4b39-bd56-82bbbec4f289" />
+
 
 2. Database Verification (Exactly 101 Rows)
-    (will add screenshots soon)
+    <img width="1094" height="395" alt="Screenshot 2025-12-31 at 10 09 01 AM" src="https://github.com/user-attachments/assets/780f3a1e-095a-4672-95c0-8fcfc75d07f0" />
+    i have added an 1 extra user before running the test and then did the test to buy iphones for 100 users , so technically 101 Rows is correct(100 + 1extra i added before the autocanon test)
+
 
